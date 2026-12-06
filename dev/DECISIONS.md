@@ -21,8 +21,14 @@ Template:
 
 ---
 
+## 2026-11-22: Admins see every player's characters in their own list, for now
+**Status:** proposed (maddox, setup session); needs Brody's OK. It changes how the sync worked in PR "Character sync: only your own characters" · **Who:** maddox
+**Why:** Admins (the DM) want to see the party's characters without a separate DM screen yet. The database already lets admins read every character (row-level security), and the sync was pulling them into the admin's list anyway.
+**Decision:** the sync keeps showing them, but never uploads or deletes another account's character as the admin's own. Each browser remembers whose each character is (`localStorage crawl-characters-owners`), so a player's character the player has since deleted is dropped from the admin's browser rather than uploaded as the admin's. An admin's edit to a player's character stays in that browser, and the owner's copy replaces it at the next sign-in.
+**Trade-offs:** the admin's list mixes their own characters with the players', with nothing marking whose is whose, and an admin's edits to a player's character are lost at the next sign-in. A proper DM view (the party, by player) replaces this later ([planning/supabase-database.md](planning/supabase-database.md), phase 3).
+
 ## 2026-11-07: Where admin saves go: GitHub through a key, or game content in Supabase
-**Status:** proposed by maddox, **to decide with Brody on 2026-11-08** · **Who:** maddox, brody
+**Status:** **agreed: A for the MVP** (2026-11-22, setup session: Brody made the key and saved it as `GITHUB_TOKEN`). B is revisited after session 2 · **Who:** maddox, brody
 **Why:** On the new site, admin saves go through the `github` Edge Function, which needs a GitHub key (`GITHUB_TOKEN`) that Brody makes, pastes in and renews every year.
 Supabase could hold the content itself, so there'd be no key at all. That would change two agreed entries:
 "`crawl-*.json` stays the source of truth" (2026-11-02) and "a server function saves to GitHub" (2026-11-02).
