@@ -56,6 +56,7 @@ npm install               # after a pull that changed package.json
 npm run dev               # local site with live reload; open the address it prints
 npm run typecheck         # check the TypeScript for mistakes
 npm run build             # the production build into dist/, the same thing Vercel runs
+npm run screenshots       # screenshots of the main pages into .screenshots/ (uses Microsoft Edge; see dev/planning/screenshot-review.md)
 ```
 
 When you're done, commit, push, and open a PR with `gh pr create`.

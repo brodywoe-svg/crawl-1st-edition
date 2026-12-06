@@ -65,6 +65,8 @@ Every feature goes through the same lifecycle. Each stage has a folder in `dev/`
   - `npm run build`: builds into `dist/`, which is what Vercel deploys.
   - `npm test`: the Vitest tests (`web/src/lib/**/*.test.ts`: dice, content, the character rules). Run it before every PR.
   - `npm run content:check`: checks the real `crawl-*.json` against the content schema and prints coverage and warnings ([dev/planning/content-schema.md](dev/planning/content-schema.md)).
+  - `npm run screenshots -- [names] [--dark|--both]`: screenshots of the new site in Microsoft Edge, into `.screenshots/` (a prototype being tried: [dev/planning/screenshot-review.md](dev/planning/screenshot-review.md)).
+    In Claude Code, use `/screenshot`. While it's being tried: **for a UI change, run `/screenshot` on the pages you touched, with `--both`, before opening the PR**, and say what it found in the PR.
 - **Supabase** (`supabase/`: database migrations, Edge Functions, auth config): `npx supabase …`. Setup and deploy steps are in `dev/SETUP.md`.
   A database change is a new migration file, never an edit to one already pushed.
 
