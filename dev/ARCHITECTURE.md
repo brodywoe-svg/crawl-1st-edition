@@ -308,3 +308,6 @@ This section covers the new one (Vercel). Every page and the tabletop now run on
     Linking it in the HTML (not importing it from the script) means the page is styled before its first paint; CSS imported from JS showed the page as plain HTML for a moment, especially under `npm run dev`.
   - Each page also starts with an empty `.sitenav-ph` bar the nav's height, which `initNav` swaps for the real nav, so the page doesn't jump down when the nav arrives.
 - **Still on the old site only:** the Windows app (`app/`, the installer zip). The footer's download link still points to github.io.
+- **Screenshots** (dev tooling, being tried: [planning/screenshot-review.md](planning/screenshot-review.md)): `tools/screenshots/run.mjs` drives Microsoft Edge through `playwright-core` (a dev dependency; nothing ships to the site).
+  It starts `npm run dev` on port 5199 if needed, and saves screenshots plus a `manifest.json` (console errors, failed requests, sideways scrolling) into `.screenshots/` (gitignored).
+  Claude Code runs it with `/screenshot` (`.claude/commands/`); `.claude/agents/design-reviewer.md` reviews the images.

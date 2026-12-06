@@ -27,6 +27,7 @@ Goal: the playtest MVP, ready for session 2: [roadmap/playtest-mvp.md](roadmap/p
 - [ ] TypeScript + Vite refactor: [planning/typescript-vite-refactor.md](planning/typescript-vite-refactor.md). Every page and the tabletop now run on the new site; pages are now rewritten in React, MVP screens first ([planning/react-migration.md](planning/react-migration.md)), then the Windows app and cutover. **Don't run `tools/build.py`:** the old site stays frozen for session 1. (@maddox)
 
 ## Next
+- [ ] Try the screenshot tool (`npm run screenshots`, `/screenshot` in Claude Code) on both machines, then decide ship / iterate / remove: [testing/screenshot-review.md](testing/screenshot-review.md) (@maddox, @brody)
 - [ ] Try the 3D dice prototype on a laptop and a phone, fill in [testing/3d-dice.md](testing/3d-dice.md), then decide ship / iterate / remove (@maddox, @brody)
 - [ ] Wiki menu: built on the new site; Brody to OK the name and the defaults: [planning/wiki-menu.md](planning/wiki-menu.md) (@brody)
 - [ ] Add the Vercel site address to Firebase's authorized domains, so online tabletop play works there (@brody)
