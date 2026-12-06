@@ -264,7 +264,9 @@ This section covers the new one (Vercel). Every page and the tabletop now run on
     - `account.html` is where password-reset emails land;
     - the Character Creator syncs its characters to the `characters` table (`ui/cloud-characters.ts` and `lib/characters.ts`).
       It's done through a small hook in `src/creator.js` (`window.crawlCloud`) that does nothing on the old site.
-      The sync reads only your own rows (`owner_id`): admins may read everyone's characters, but those never go into their own list.
+      Admins also get every player's characters in their list (DECISIONS.md 2026-11-22). Those are never uploaded or deleted as the admin's own:
+      an admin's edit to one stays in that browser and is replaced by the owner's copy at the next sign-in.
+      Each browser remembers whose each character is (`localStorage crawl-characters-owners`), so one whose owner deleted it is dropped, not uploaded as yours.
 - **Supabase** (`supabase/`, managed with `npx supabase`):
   - `migrations/`: the database, with row-level security on every table. So far:
     - `profiles`: one per account (`display_name`, `role` `player`/`admin`);

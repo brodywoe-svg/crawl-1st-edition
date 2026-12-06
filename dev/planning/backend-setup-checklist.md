@@ -80,7 +80,7 @@ The numbers (1.4…) point to the tables below; the click-by-click is in [../SET
 - [ ] **Privacy:** player A can't see player B's characters; an admin can see both (checklist in [supabase-database.md](supabase-database.md), phase 2).
 - [ ] **Password reset** by email works for a team member's address. (Other addresses get no email until we set up a sender, so for now an admin resets players' passwords in the dashboard.)
 - [ ] Note anything that went wrong here.
-  - 2026-11-22: **an admin's character list showed everyone's characters.** Admins may read every character (for the DM view later), and the sync didn't filter by owner, so Maddox's characters appeared in Brody's list. Fixed in `lib/characters.ts` (filter by owner, and drop local copies of other accounts' characters instead of uploading them). Re-test sync and privacy after it's merged.
+  - 2026-11-22: **an admin's character list shows everyone's characters.** Kept on purpose (DECISIONS.md 2026-11-22), but an admin editing a player's character used to save a copy into the admin's account. Fixed in `lib/characters.ts`: other accounts' characters are never uploaded or deleted as yours. Also fixed: a player's character the player deleted, still in the admin's browser, would have been uploaded as the admin's at the next sign-in (the browser now remembers owners). Re-test sync and privacy after it's merged, including: player deletes a character → admin signs in again → it's gone from the admin's list and not in the admin's account.
 
 ### 6. If there's time
 - [ ] (2.1–2.3) Create `crawl-dev`, push the migrations and config to it, give it **no `GITHUB_TOKEN`**, and point Vercel's **Preview** at it.
